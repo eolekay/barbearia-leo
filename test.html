@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lekay Style - Barbearia Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        }
+        
+        .purple-gradient {
+            background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+        
+        .booking-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .neon-text {
+            text-shadow: 
+                0 0 5px #8b5cf6,
+                0 0 10px #8b5cf6,
+                0 0 15px #8b5cf6,
+                0 0 20px #8b5cf6,
+                0 0 35px #8b5cf6,
+                0 0 40px #8b5cf6;
+            animation: neon-flicker 2s infinite alternate;
+        }
+        
+        @keyframes neon-flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow: 
+                    0 0 5px #8b5cf6,
+                    0 0 10px #8b5cf6,
+                    0 0 15px #8b5cf6,
+                    0 0 20px #8b5cf6,
+                    0 0 35px #8b5cf6,
+                    0 0 40px #8b5cf6;
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-900 text-white">
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 bg-black/90 backdrop-blur-md">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 purple-gradient rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">✂</span>
+                    </div>
+                    <span class="font-playfair text-2xl font-bold text-purple-400 neon-text">Lekay Style</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-purple-400 transition-colors">Início</a>
+                    <a href="#services" class="hover:text-purple-400 transition-colors">Serviços</a>
+                    <a href="#about" class="hover:text-purple-400 transition-colors">Sobre</a>
+                    <a href="#sustainability" class="hover:text-purple-400 transition-colors">Sustentabilidade</a>
+                    <a href="#booking" class="hover:text-purple-400 transition-colors">Agendamento</a>
+                    <a href="#contact" class="hover:text-purple-400 transition-colors">Contato</a>
+                </div>
+                
+                <button id="mobile-menu-btn" class="md:hidden text-purple-400">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="hover:text-purple-400 transition-colors">Início</a>
+                    <a href="#services" class="hover:text-purple-400 transition-colors">Serviços</a>
+                    <a href="#about" class="hover:text-purple-400 transition-colors">Sobre</a>
+                    <a href="#sustainability" class="hover:text-purple-400 transition-colors">Sustentabilidade</a>
+                    <a href="#booking" class="hover:text-purple-400 transition-colors">Agendamento</a>
+                    <a href="#contact" class="hover:text-purple-400 transition-colors">Contato</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in-up">
+                    <h1 class="font-playfair text-5xl md:text-7xl font-bold mb-6">
+                        Estilo & <span class="text-purple-400 neon-text">Tradição</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                        Experimente o melhor em cortes masculinos com nossa equipe de barbeiros especializados. 
+                        Tradição, qualidade e estilo em cada serviço.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToSection('booking')" class="purple-gradient text-white px-8 py-4 rounded-lg font-semibold hover:shadow-lg transition-all transform hover:scale-105">
+                            Agendar Horário
+                        </button>
+                        <button onclick="scrollToSection('services')" class="border-2 border-purple-400 text-purple-400 px-8 py-4 rounded-lg font-semibold hover:bg-purple-400 hover:text-white transition-all">
+                            Ver Serviços
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="w-full h-96 bg-gradient-to-br from-purple-400/20 to-transparent rounded-3xl flex items-center justify-center">
+                        <svg class="w-48 h-48 text-purple-400" fill="currentColor" viewBox="0 0 512 512">
+                            <path d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256 256-114.6 256-256S397.4 0 256 0zm0 464c-114.7 0-208-93.3-208-208S141.3 48 256 48s208 93.3 208 208-93.3 208-208 208z"/>
+                            <path d="M180 120c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40zm0 48c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/>
+                            <path d="M332 120c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40zm0 48c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/>
+                            <path d="M180 312c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40zm0 48c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/>
+                            <path d="M332 312c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40zm0 48c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/>
+                            <path d="M256 200L180 160l76 40 76-40-76 40zm0 112l-76-40 76 40 76-40-76 40z"/>
+                            <path d="M180 200l76 56 76-56-76 56-76-56z"/>
+                            <circle cx="180" cy="160" r="12"/>
+                            <circle cx="332" cy="160" r="12"/>
+                            <circle cx="180" cy="352" r="12"/>
+                            <circle cx="332" cy="352" r="12"/>
+                            <path d="M220 200l36 56 36-56-36 56-36-56z" stroke="currentColor" stroke-width="4" fill="none"/>
+                            <path d="M180 160l76 96m76-96l-76 96" stroke="currentColor" stroke-width="6" fill="none"/>
+                            <path d="M180 352l76-96m76 96l-76-96" stroke="currentColor" stroke-width="6" fill="none"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-4">Nossos <span class="text-purple-400">Serviços</span></h2>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto">
+                    Oferecemos uma gama completa de serviços para o homem moderno
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="service-card bg-gray-700/50 p-8 rounded-2xl border border-gray-600">
+                    <div class="w-16 h-16 purple-gradient rounded-full flex items-center justify-center mb-6">
+                        <span class="text-white text-2xl">✂️</span>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold mb-4">Corte Tradicional</h3>
+                    <p class="text-gray-300 mb-6">Cortes clássicos executados com precisão e técnica apurada.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-yellow-400 font-bold text-xl">R$ 35</span>
+                        <button onclick="selectService('Corte Tradicional', 35)" class="bg-purple-400 text-white px-4 py-2 rounded-lg hover:bg-purple-500 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400" aria-label="Escolher Corte Tradicional">
+                            Escolher
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="service-card bg-gray-700/50 p-8 rounded-2xl border border-gray-600">
+                    <div class="w-16 h-16 purple-gradient rounded-full flex items-center justify-center mb-6">
+                        <span class="text-white text-2xl">🧔</span>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold mb-4">Barba & Bigode</h3>
+                    <p class="text-gray-300 mb-6">Aparar, modelar e finalizar barba e bigode com produtos premium.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-yellow-400 font-bold text-xl">R$ 25</span>
+                        <button onclick="selectService('Barba & Bigode', 25)" class="bg-purple-400 text-white px-4 py-2 rounded-lg hover:bg-purple-500 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400" aria-label="Escolher Barba & Bigode">
+                            Escolher
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="service-card bg-gray-700/50 p-8 rounded-2xl border border-gray-600">
+                    <div class="w-16 h-16 purple-gradient rounded-full flex items-center justify-center mb-6">
+                        <span class="text-white text-2xl">👑</span>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold mb-4">Pacote Premium</h3>
+                    <p class="text-gray-300 mb-6">Corte + barba + tratamentos especiais para uma experiência completa.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-yellow-400 font-bold text-xl">R$ 55</span>
+                        <button onclick="selectService('Pacote Premium', 55)" class="bg-purple-400 text-white px-4 py-2 rounded-lg hover:bg-purple-500 transition-colors focus:outline-none focus:ring-2 focus:ring-purple-400" aria-label="Escolher Pacote Premium">
+                            Escolher
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-6">
+                        Tradição <span class="text-purple-400">Sustentável</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg mb-6 leading-relaxed">
+                        Com mais de 15 anos de experiência, nossa barbearia combina técnicas tradicionais 
+                        com práticas sustentáveis e responsabilidade social para oferecer o melhor serviço da região.
+                    </p>
+                    
+                    <!-- Compromissos ODS -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-semibold text-purple-400 mb-4">Nossos Compromissos Sustentáveis:</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-green-400">🌱</span>
+                                <span class="text-gray-300">Produtos orgânicos e livres de crueldade animal</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-blue-400">♻️</span>
+                                <span class="text-gray-300">Reciclagem de embalagens e redução de resíduos</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-purple-400">⚡</span>
+                                <span class="text-gray-300">Energia renovável e equipamentos eficientes</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-yellow-400">🤝</span>
+                                <span class="text-gray-300">Emprego justo e capacitação profissional</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-400 mb-2">500+</div>
+                            <div class="text-gray-300">Clientes Satisfeitos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-400 mb-2">15+</div>
+                            <div class="text-gray-300">Anos de Experiência</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="w-full h-96 bg-gradient-to-br from-yellow-400/10 to-gray-800/50 rounded-3xl flex items-center justify-center">
+                        <svg class="w-32 h-32 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-4">Agende seu <span class="text-yellow-400">Horário</span></h2>
+                <p class="text-gray-300 text-lg">Escolha o melhor horário para você</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <form id="booking-form" class="booking-form p-8 rounded-2xl text-gray-800">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Nome Completo</label>
+                            <input type="text" id="client-name" class="w-full p-3 rounded-lg border border-gray-300 focus:border-yellow-400 focus:outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Telefone</label>
+                            <input type="tel" id="client-phone" class="w-full p-3 rounded-lg border border-gray-300 focus:border-yellow-400 focus:outline-none" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Serviço</label>
+                            <select id="service-select" class="w-full p-3 rounded-lg border border-gray-300 focus:border-yellow-400 focus:outline-none" required>
+                                <option value="">Selecione um serviço</option>
+                                <option value="Corte Tradicional - R$ 35">Corte Tradicional - R$ 35</option>
+                                <option value="Barba & Bigode - R$ 25">Barba & Bigode - R$ 25</option>
+                                <option value="Pacote Premium - R$ 55">Pacote Premium - R$ 55</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Data</label>
+                            <input type="date" id="booking-date" class="w-full p-3 rounded-lg border border-gray-300 focus:border-yellow-400 focus:outline-none" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-sm font-semibold mb-2">Horário Preferido</label>
+                        <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+                            <button type="button" class="time-slot p-2 text-sm border border-gray-300 rounded-lg hover:border-yellow-400 hover:bg-yellow-50 transition-colors" data-time="09:00">09:00</button>
+                            <button type="button" class="time-slot p-2 text-sm border border-gray-300 rounded-lg hover:border-yellow-400 hover:bg-yellow-50 transition-colors" data-time="10:00">10:00</button>
+                            <button type="button" class="time-slot p-2 text-sm border border-gray-300 rounded-lg hover:border-yellow-400 hover:bg-yellow-50 transition-colors" data-time="11:00">11:00</button>
+                            <button type="button" class="time-slot p-2 text-sm border border-gray-300 rounded-lg hover:border-yellow-400 hover:bg-yellow-50 transition-colors" data-time="14:00">14:00</button>
+                            <button type="button" class="time-slot p-2 text-sm border border-gray-300 rounded-lg hover:border-yellow-400 hover:bg-yellow-50 transition-colors" data-time="15:00">15:00</button>
+                            <button type="button" class="time-slot p-2 text-sm border border-gray-300 rounded-lg hover:border-yellow-400 hover:bg-yellow-50 transition-colors" data-time="16:00">16:00</button>
+                        </div>
+                        <input type="hidden" id="selected-time" required>
+                    </div>
+                    
+                    <button type="submit" class="w-full gold-gradient text-black py-4 rounded-lg font-semibold text-lg hover:shadow-lg transition-all transform hover:scale-105">
+                        Confirmar Agendamento
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section id="sustainability" class="py-20 bg-gradient-to-br from-green-900/20 to-blue-900/20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-4">Compromisso com os <span class="text-green-400">ODS</span></h2>
+                <p class="text-gray-300 text-lg max-w-3xl mx-auto">
+                    Alinhados aos Objetivos de Desenvolvimento Sustentável da ONU, trabalhamos por um futuro mais justo e sustentável
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- ODS 3 - Saúde e Bem-estar -->
+                <div class="bg-gray-800/50 p-6 rounded-2xl border border-gray-600 text-center">
+                    <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white font-bold text-lg">3</span>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-3 text-red-400">Saúde e Bem-estar</h3>
+                    <p class="text-gray-300 text-sm">Produtos hipoalergênicos e práticas de higiene rigorosas para garantir a saúde dos clientes</p>
+                </div>
+                
+                <!-- ODS 8 - Trabalho Decente -->
+                <div class="bg-gray-800/50 p-6 rounded-2xl border border-gray-600 text-center">
+                    <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white font-bold text-lg">8</span>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-3 text-purple-400">Trabalho Decente</h3>
+                    <p class="text-gray-300 text-sm">Salários justos, capacitação contínua e ambiente de trabalho seguro para nossa equipe</p>
+                </div>
+                
+                <!-- ODS 12 - Consumo Responsável -->
+                <div class="bg-gray-800/50 p-6 rounded-2xl border border-gray-600 text-center">
+                    <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white font-bold text-lg">12</span>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-3 text-yellow-400">Consumo Responsável</h3>
+                    <p class="text-gray-300 text-sm">Produtos sustentáveis, reciclagem de materiais e redução do desperdício</p>
+                </div>
+                
+                <!-- ODS 13 - Ação Climática -->
+                <div class="bg-gray-800/50 p-6 rounded-2xl border border-gray-600 text-center">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white font-bold text-lg">13</span>
+                    </div>
+                    <h3 class="font-semibold text-lg mb-3 text-green-400">Ação Climática</h3>
+                    <p class="text-gray-300 text-sm">Energia solar, compensação de carbono e práticas eco-friendly</p>
+                </div>
+            </div>
+            
+            <!-- Métricas de Impacto -->
+            <div class="mt-16 bg-gray-800/30 p-8 rounded-2xl">
+                <h3 class="font-playfair text-2xl font-bold text-center mb-8 text-yellow-400">Nosso Impacto em 2024</h3>
+                <div class="grid md:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <div class="text-3xl font-bold text-green-400 mb-2">85%</div>
+                        <div class="text-gray-300 text-sm">Redução de Resíduos</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-blue-400 mb-2">100%</div>
+                        <div class="text-gray-300 text-sm">Energia Renovável</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-purple-400 mb-2">12</div>
+                        <div class="text-gray-300 text-sm">Empregos Criados</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-yellow-400 mb-2">50+</div>
+                        <div class="text-gray-300 text-sm">Horas de Capacitação</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-4">Entre em <span class="text-yellow-400">Contato</span></h2>
+                <p class="text-gray-300 text-lg">Estamos aqui para atendê-lo</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 gold-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-black text-2xl">📍</span>
+                    </div>
+                    <h3 class="font-semibold text-xl mb-2">Endereço</h3>
+                    <p class="text-gray-300">Rua das Flores, 123<br>Centro - São Paulo/SP</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 gold-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-black text-2xl">📞</span>
+                    </div>
+                    <h3 class="font-semibold text-xl mb-2">Telefone</h3>
+                    <p class="text-gray-300">(11) 99999-9999</p>
+                </div>
+                
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 gold-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-black text-2xl">🕒</span>
+                    </div>
+                    <h3 class="font-semibold text-xl mb-2">Horário</h3>
+                    <p class="text-gray-300">Seg-Sex: 9h às 18h<br>Sáb: 9h às 16h</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-2 mb-4">
+                <div class="w-8 h-8 gold-gradient rounded-full flex items-center justify-center">
+                    <span class="text-black font-bold">✂</span>
+                </div>
+                <span class="font-playfair text-xl font-bold text-yellow-400">Barber Style</span>
+            </div>
+            <p class="text-gray-400">&copy; 2024 Barber Style. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-8 rounded-2xl max-w-md mx-4 text-center">
+            <div class="w-16 h-16 gold-gradient rounded-full flex items-center justify-center mx-auto mb-4">
+                <span class="text-black text-2xl">✓</span>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-800 mb-4">Agendamento Confirmado!</h3>
+            <p class="text-gray-600 mb-6">Seu horário foi agendado com sucesso. Entraremos em contato para confirmar.</p>
+            <button onclick="closeModal()" class="gold-gradient text-black px-6 py-3 rounded-lg font-semibold">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Service selection
+        function selectService(serviceName, price) {
+            const serviceSelect = document.getElementById('service-select');
+            serviceSelect.value = `${serviceName} - R$ ${price}`;
+            scrollToSection('booking');
+        }
+
+        // Time slot selection
+        document.querySelectorAll('.time-slot').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                document.querySelectorAll('.time-slot').forEach(btn => {
+                    btn.classList.remove('bg-yellow-400', 'text-black', 'border-yellow-400');
+                    btn.classList.add('border-gray-300');
+                });
+                
+                // Add active class to clicked button
+                this.classList.add('bg-yellow-400', 'text-black', 'border-yellow-400');
+                this.classList.remove('border-gray-300');
+                
+                // Set hidden input value
+                document.getElementById('selected-time').value = this.dataset.time;
+            });
+        });
+
+        // Set minimum date to today
+        document.getElementById('booking-date').min = new Date().toISOString().split('T')[0];
+
+        // Form submission
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('client-name').value;
+            const phone = document.getElementById('client-phone').value;
+            const service = document.getElementById('service-select').value;
+            const date = document.getElementById('booking-date').value;
+            const time = document.getElementById('selected-time').value;
+            
+            if (!time) {
+                alert('Por favor, selecione um horário.');
+                return;
+            }
+            
+            // Show success modal
+            document.getElementById('success-modal').classList.remove('hidden');
+            
+            // Reset form
+            this.reset();
+            document.getElementById('selected-time').value = '';
+            document.querySelectorAll('.time-slot').forEach(btn => {
+                btn.classList.remove('bg-yellow-400', 'text-black', 'border-yellow-400');
+                btn.classList.add('border-gray-300');
+            });
+        });
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9795521cb23bf202',t:'MTc1NjkwMzI4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
